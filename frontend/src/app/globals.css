@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  /* Postman-style light theme tokens */
+  --pm-orange: #FF6C37;
+  --pm-orange-dark: #E55A2B;
+  --pm-orange-light: #FFF1EC;
+
+  --pm-bg: #FFFFFF;
+  --pm-bg-secondary: #F7F7F8;
+  --pm-bg-tertiary: #F1F1F3;
+  --pm-bg-sidebar: #F7F7F8;
+  --pm-bg-hover: #ECECEE;
+  --pm-bg-active: #FFEFE8;
+
+  --pm-border: #E3E3E6;
+  --pm-border-strong: #D4D4D8;
+
+  --pm-text: #1A1A1F;
+  --pm-text-secondary: #6B6B76;
+  --pm-text-muted: #9A9AA5;
+
+  --pm-get: #0F8A3F;
+  --pm-post: #C28A00;
+  --pm-put: #0066CC;
+  --pm-patch: #6E37C2;
+  --pm-delete: #DB3B3B;
+  --pm-head: #6B6B76;
+  --pm-options: #6B6B76;
+
+  --pm-success: #0F8A3F;
+  --pm-error: #DB3B3B;
+  --pm-warning: #C28A00;
+  --pm-info: #0066CC;
+
+  --pm-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --pm-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.dark {
+  --pm-bg: #1E1E22;
+  --pm-bg-secondary: #18181B;
+  --pm-bg-tertiary: #26262B;
+  --pm-bg-sidebar: #18181B;
+  --pm-bg-hover: #2A2A30;
+  --pm-bg-active: #3A2A22;
+
+  --pm-border: #2E2E34;
+  --pm-border-strong: #3A3A42;
+
+  --pm-text: #ECECEE;
+  --pm-text-secondary: #A3A3AD;
+  --pm-text-muted: #71717A;
+
+  --pm-orange-light: #3A2A22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--pm-bg);
+  color: var(--pm-text);
+  font-family: var(--pm-sans);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.font-mono-pm {
+  font-family: var(--pm-mono);
+}
+
+/* Scrollbars - thin, Postman-like */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--pm-border-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pm-text-muted);
+}
+
+/* react-resizable-panels handle styling */
+.resize-handle {
+  background: var(--pm-border);
+  transition: background 0.15s ease;
+}
+.resize-handle:hover,
+.resize-handle[data-resize-handle-active] {
+  background: var(--pm-orange);
+}
+
+.resize-handle-horizontal {
+  width: 1px;
+  cursor: col-resize;
+}
+.resize-handle-vertical {
+  height: 1px;
+  cursor: row-resize;
+}
+
+/* utility for method colors via data attribute, used by MethodBadge */
+[data-method="GET"] { color: var(--pm-get); }
+[data-method="POST"] { color: var(--pm-post); }
+[data-method="PUT"] { color: var(--pm-put); }
+[data-method="PATCH"] { color: var(--pm-patch); }
+[data-method="DELETE"] { color: var(--pm-delete); }
+[data-method="HEAD"] { color: var(--pm-head); }
+[data-method="OPTIONS"] { color: var(--pm-options); }
+
+/* variable token highlight inside inputs (rendered via overlay, see VarHighlightInput) */
+.var-token {
+  background: var(--pm-orange-light);
+  color: var(--pm-orange-dark);
+  border-radius: 3px;
+}
+
+@keyframes toast-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.json-key { color: var(--pm-put); font-weight: 500; }
+.json-string { color: var(--pm-get); }
+.json-number { color: var(--pm-patch); }
+.json-boolean { color: var(--pm-post); }
+.json-null { color: var(--pm-text-muted); font-style: italic; }
+
